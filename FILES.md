@@ -4,6 +4,8 @@
 - `.gitignore` — local and generated files excluded from Git.
 - `LICENSE` — MIT license.
 - `README.md` — explanation, flow, setup, expected results, sources, and AI declaration.
+- `CONTRIBUTING.md` — developer workflow and new-backend contract.
+- `.github/pull_request_template.md` — pull request review checklist.
 - `requirements-benchmark.txt` — optional dependencies for chart generation.
 - `PROJECT_LOG.md` — rough take, research correction, build criteria, and outcome template.
 - `GITHUB_CHECKLIST.md` — commands and checks for publishing.
@@ -18,6 +20,9 @@
 - `benchmarks/multinode_scaling.py` — process-based higher-qubit scaling benchmark.
 - `benchmarks/performance_budget.json` — CI backend runtime budgets.
 - `benchmarks/plot_benchmark.py` — benchmark JSON to PNG chart generator.
+- `benchmarks/trend_report.py` — baseline-to-candidate performance comparison.
+- `benchmarks/baselines/v0.2.0.json` — committed release performance baseline.
 - `tests/test_deutsch.py` — automated acceptance tests.
 - `tests/test_benchmark.py` — benchmark backend checks.
 - `tests/test_scaling.py` — scaling circuit shape checks.
+- `tests/test_trend_report.py` — trend comparison and regression checks.

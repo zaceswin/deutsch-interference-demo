@@ -1,0 +1,298 @@
+{
+  "metadata": {
+    "python": "3.12.3",
+    "platform": "Linux-6.18.38+-aarch64-with-glibc2.39",
+    "qiskit_aer_methods": [
+      "automatic",
+      "density_matrix",
+      "extended_stabilizer",
+      "matrix_product_state",
+      "stabilizer",
+      "statevector",
+      "superop",
+      "unitary"
+    ],
+    "shots": 1024,
+    "repetitions": 5,
+    "warmups": 1,
+    "seed": 7
+  },
+  "rows": [
+    {
+      "backend": "statevector",
+      "oracle": "constant_zero",
+      "shots": 1024,
+      "repetitions": 5,
+      "warmups": 1,
+      "mean_seconds": 0.0009972067999797218,
+      "median_seconds": 0.0009912550000308329,
+      "min_seconds": 0.0009642609999218621,
+      "max_seconds": 0.001033230999951229,
+      "counts": {
+        "0": 1024
+      },
+      "expected_bit": "0",
+      "correct": true
+    },
+    {
+      "backend": "statevector",
+      "oracle": "constant_one",
+      "shots": 1024,
+      "repetitions": 5,
+      "warmups": 1,
+      "mean_seconds": 0.0010233343999971113,
+      "median_seconds": 0.0010271270000430377,
+      "min_seconds": 0.0010074269999904573,
+      "max_seconds": 0.0010360779999700753,
+      "counts": {
+        "0": 1024
+      },
+      "expected_bit": "0",
+      "correct": true
+    },
+    {
+      "backend": "statevector",
+      "oracle": "balanced_identity",
+      "shots": 1024,
+      "repetitions": 5,
+      "warmups": 1,
+      "mean_seconds": 0.001030151199984175,
+      "median_seconds": 0.0010332560000279045,
+      "min_seconds": 0.0010158540000020366,
+      "max_seconds": 0.001037218999954348,
+      "counts": {
+        "1": 1024
+      },
+      "expected_bit": "1",
+      "correct": true
+    },
+    {
+      "backend": "statevector",
+      "oracle": "balanced_not",
+      "shots": 1024,
+      "repetitions": 5,
+      "warmups": 1,
+      "mean_seconds": 0.001085114199986492,
+      "median_seconds": 0.001081902999999329,
+      "min_seconds": 0.001055375999953867,
+      "max_seconds": 0.0011231739999857382,
+      "counts": {
+        "1": 1024
+      },
+      "expected_bit": "1",
+      "correct": true
+    },
+    {
+      "backend": "density_matrix",
+      "oracle": "constant_zero",
+      "shots": 1024,
+      "repetitions": 5,
+      "warmups": 1,
+      "mean_seconds": 0.0009780119999732051,
+      "median_seconds": 0.0009801530000004277,
+      "min_seconds": 0.0009617909998951291,
+      "max_seconds": 0.0009933229999887772,
+      "counts": {
+        "0": 1024
+      },
+      "expected_bit": "0",
+      "correct": true
+    },
+    {
+      "backend": "density_matrix",
+      "oracle": "constant_one",
+      "shots": 1024,
+      "repetitions": 5,
+      "warmups": 1,
+      "mean_seconds": 0.000985635999995793,
+      "median_seconds": 0.000994651000041813,
+      "min_seconds": 0.0009562609999420602,
+      "max_seconds": 0.001000748000024032,
+      "counts": {
+        "0": 1024
+      },
+      "expected_bit": "0",
+      "correct": true
+    },
+    {
+      "backend": "density_matrix",
+      "oracle": "balanced_identity",
+      "shots": 1024,
+      "repetitions": 5,
+      "warmups": 1,
+      "mean_seconds": 0.000998900399986269,
+      "median_seconds": 0.0009995419999313526,
+      "min_seconds": 0.0009866520000514356,
+      "max_seconds": 0.0010161569999809217,
+      "counts": {
+        "1": 1024
+      },
+      "expected_bit": "1",
+      "correct": true
+    },
+    {
+      "backend": "density_matrix",
+      "oracle": "balanced_not",
+      "shots": 1024,
+      "repetitions": 5,
+      "warmups": 1,
+      "mean_seconds": 0.0010373401999913766,
+      "median_seconds": 0.0010311220000858157,
+      "min_seconds": 0.0010236069999791653,
+      "max_seconds": 0.001065328999970916,
+      "counts": {
+        "1": 1024
+      },
+      "expected_bit": "1",
+      "correct": true
+    },
+    {
+      "backend": "stabilizer",
+      "oracle": "constant_zero",
+      "shots": 1024,
+      "repetitions": 5,
+      "warmups": 1,
+      "mean_seconds": 0.0010252136000190148,
+      "median_seconds": 0.0010271680000641936,
+      "min_seconds": 0.0010138100000176564,
+      "max_seconds": 0.0010331089999908727,
+      "counts": {
+        "0": 1024
+      },
+      "expected_bit": "0",
+      "correct": true
+    },
+    {
+      "backend": "stabilizer",
+      "oracle": "constant_one",
+      "shots": 1024,
+      "repetitions": 5,
+      "warmups": 1,
+      "mean_seconds": 0.0010317334000319533,
+      "median_seconds": 0.001032911000038439,
+      "min_seconds": 0.0010233940000716757,
+      "max_seconds": 0.0010404189999917435,
+      "counts": {
+        "0": 1024
+      },
+      "expected_bit": "0",
+      "correct": true
+    },
+    {
+      "backend": "stabilizer",
+      "oracle": "balanced_identity",
+      "shots": 1024,
+      "repetitions": 5,
+      "warmups": 1,
+      "mean_seconds": 0.0010782734000031268,
+      "median_seconds": 0.0010733540000273933,
+      "min_seconds": 0.001060816000062914,
+      "max_seconds": 0.001097558999958892,
+      "counts": {
+        "1": 1024
+      },
+      "expected_bit": "1",
+      "correct": true
+    },
+    {
+      "backend": "stabilizer",
+      "oracle": "balanced_not",
+      "shots": 1024,
+      "repetitions": 5,
+      "warmups": 1,
+      "mean_seconds": 0.0010919116000422946,
+      "median_seconds": 0.001089821000050506,
+      "min_seconds": 0.0010782770000332675,
+      "max_seconds": 0.0011114650000081383,
+      "counts": {
+        "1": 1024
+      },
+      "expected_bit": "1",
+      "correct": true
+    },
+    {
+      "backend": "matrix_product_state",
+      "oracle": "constant_zero",
+      "shots": 1024,
+      "repetitions": 5,
+      "warmups": 1,
+      "mean_seconds": 0.0038604297999881966,
+      "median_seconds": 0.003891601999953309,
+      "min_seconds": 0.0037783000000217726,
+      "max_seconds": 0.003923272999941219,
+      "counts": {
+        "0": 1024
+      },
+      "expected_bit": "0",
+      "correct": true
+    },
+    {
+      "backend": "matrix_product_state",
+      "oracle": "constant_one",
+      "shots": 1024,
+      "repetitions": 5,
+      "warmups": 1,
+      "mean_seconds": 0.003753888600022037,
+      "median_seconds": 0.003749245999983941,
+      "min_seconds": 0.0037110519999714597,
+      "max_seconds": 0.003799034000053325,
+      "counts": {
+        "0": 1024
+      },
+      "expected_bit": "0",
+      "correct": true
+    },
+    {
+      "backend": "matrix_product_state",
+      "oracle": "balanced_identity",
+      "shots": 1024,
+      "repetitions": 5,
+      "warmups": 1,
+      "mean_seconds": 0.0037804004000008716,
+      "median_seconds": 0.0037680929999623913,
+      "min_seconds": 0.0037465220000285626,
+      "max_seconds": 0.0038442759999952614,
+      "counts": {
+        "1": 1024
+      },
+      "expected_bit": "1",
+      "correct": true
+    },
+    {
+      "backend": "matrix_product_state",
+      "oracle": "balanced_not",
+      "shots": 1024,
+      "repetitions": 5,
+      "warmups": 1,
+      "mean_seconds": 0.0038289803999532524,
+      "median_seconds": 0.003821006999942256,
+      "min_seconds": 0.0037521509999578484,
+      "max_seconds": 0.0039050579999866386,
+      "counts": {
+        "1": 1024
+      },
+      "expected_bit": "1",
+      "correct": true
+    }
+  ],
+  "skipped_methods": {},
+  "all_correct": true,
+  "backend_summary": {
+    "density_matrix": {
+      "mean_seconds": 0.000999972149986661,
+      "max_seconds": 0.001065328999970916
+    },
+    "matrix_product_state": {
+      "mean_seconds": 0.0038059247999910895,
+      "max_seconds": 0.003923272999941219
+    },
+    "stabilizer": {
+      "mean_seconds": 0.0010567830000240974,
+      "max_seconds": 0.0011114650000081383
+    },
+    "statevector": {
+      "mean_seconds": 0.001033951649986875,
+      "max_seconds": 0.0011231739999857382
+    }
+  }
+}

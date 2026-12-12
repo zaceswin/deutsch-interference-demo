@@ -6,4 +6,6 @@ dist/
 build/
 benchmark-results/
 scaling-results/
+trend-report.md
+trend-report.json
 .DS_Store

@@ -45,6 +45,8 @@ assert the result and explain the limits of the analogy
 ```text
 .
 ├── .github/workflows/ci.yml       # Reproducible test workflow
+├── .github/pull_request_template.md
+├── CONTRIBUTING.md                 # Developer and backend contribution guide
 ├── .gitignore
 ├── LICENSE
 ├── README.md
@@ -52,7 +54,9 @@ assert the result and explain the limits of the analogy
 │   ├── benchmark_simulators.py    # Multi-backend local Aer benchmark
 │   ├── multinode_scaling.py       # Process-based higher-qubit scaling run
 │   ├── performance_budget.json    # CI runtime budgets
-│   └── plot_benchmark.py          # PNG chart generator
+│   ├── plot_benchmark.py          # PNG chart generator
+│   ├── trend_report.py            # Baseline-to-candidate trend report
+│   └── baselines/v0.2.0.json     # Release v0.2.0 reference metrics
 ├── pyproject.toml
 ├── requirements-benchmark.txt    # Optional charting dependency
 ├── requirements.txt
@@ -163,6 +167,31 @@ input and total qubit counts, logical worker slot, operating-system process ID,
 mean runtime, and correctness check. The default circuit measures the expected
 balanced result, so a timing result is rejected if the simulator returns the
 wrong bitstring.
+
+## Comparing future optimization commits
+
+The committed `benchmarks/baselines/v0.2.0.json` file records the backend
+summary used for release `v0.2.0`. Generate a candidate benchmark with the same
+settings, then compare one or more future commits:
+
+```bash
+python benchmarks/trend_report.py \
+  --candidate optimization-a=benchmark-results/benchmark.json \
+  --candidate optimization-b=/path/to/another/benchmark.json \
+  --output trend-report.md \
+  --json-output trend-report.json \
+  --fail-on-regression
+```
+
+The Markdown and JSON reports show baseline time, candidate time, absolute
+delta, and percentage improvement for each backend. A positive percentage means
+the candidate is faster. `--fail-on-regression` exits nonzero when a candidate
+is more than 5% slower by default; use `--max-regression-percent` to change the
+threshold. Keep benchmark settings and environments comparable before treating
+a trend as an optimization result.
+
+Developer contribution rules are in [CONTRIBUTING.md](CONTRIBUTING.md), and
+new backend pull requests start from the [pull request template](.github/pull_request_template.md).
 
 ## Expected result
 
