@@ -49,8 +49,12 @@ assert the result and explain the limits of the analogy
 ├── LICENSE
 ├── README.md
 ├── benchmarks/
-│   └── benchmark_simulators.py    # Multi-backend local Aer benchmark
+│   ├── benchmark_simulators.py    # Multi-backend local Aer benchmark
+│   ├── multinode_scaling.py       # Process-based higher-qubit scaling run
+│   ├── performance_budget.json    # CI runtime budgets
+│   └── plot_benchmark.py          # PNG chart generator
 ├── pyproject.toml
+├── requirements-benchmark.txt    # Optional charting dependency
 ├── requirements.txt
 ├── src/deutsch_interference/
 │   ├── __init__.py
@@ -74,6 +78,13 @@ source .venv/bin/activate          # Windows: .venv\\Scripts\\activate
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 python -m pytest
+```
+
+Install the optional charting dependency when you want to generate the visual
+report:
+
+```bash
+python -m pip install -r requirements-benchmark.txt
 ```
 
 Run the full experiment:
@@ -113,6 +124,45 @@ across the four oracle circuits exceeds its budget. The budget is deliberately
 generous for this tiny circuit, so the check catches accidental slowdowns or
 broken simulator configuration without pretending that CI timing is a precise
 hardware measurement.
+
+Generate the backend comparison chart from a benchmark report:
+
+```bash
+python benchmarks/plot_benchmark.py \
+  benchmark-results/benchmark.json \
+  benchmark-results/execution-time-by-backend.png
+```
+
+The chart uses the mean execution time per oracle and error bars spanning the
+minimum and maximum observed oracle timings. The generated PNG and source data
+are attached to the project [GitHub Releases](https://github.com/zaceswin/deutsch-interference-demo/releases).
+The first bundle is published as [release v0.2.0](https://github.com/zaceswin/deutsch-interference-demo/releases/tag/v0.2.0).
+
+## Multi-node scaling benchmark
+
+`benchmarks/multinode_scaling.py` builds a Deutsch-Jozsa-style balanced circuit
+with an adjustable number of input qubits. It runs each backend/qubit-size
+task in a separate worker process. The `--nodes` option controls the number of
+concurrent worker processes, so it provides a reproducible process-based proxy
+for multi-node scheduling on one machine. It does not measure network latency,
+MPI communication, or a distributed quantum simulator.
+
+Run a two-worker scaling sweep:
+
+```bash
+python benchmarks/multinode_scaling.py \
+  --nodes 2 \
+  --methods statevector matrix_product_state stabilizer \
+  --input-qubits 2 4 6 8 10 \
+  --shots 128 --repetitions 3 \
+  --output scaling-results
+```
+
+The output contains `scaling.json` and `scaling.csv`. Each row records the
+input and total qubit counts, logical worker slot, operating-system process ID,
+mean runtime, and correctness check. The default circuit measures the expected
+balanced result, so a timing result is rejected if the simulator returns the
+wrong bitstring.
 
 ## Expected result
 

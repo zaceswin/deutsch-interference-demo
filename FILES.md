@@ -4,6 +4,7 @@
 - `.gitignore` — local and generated files excluded from Git.
 - `LICENSE` — MIT license.
 - `README.md` — explanation, flow, setup, expected results, sources, and AI declaration.
+- `requirements-benchmark.txt` — optional dependencies for chart generation.
 - `PROJECT_LOG.md` — rough take, research correction, build criteria, and outcome template.
 - `GITHUB_CHECKLIST.md` — commands and checks for publishing.
 - `FILES.md` — this manifest.
@@ -13,4 +14,10 @@
 - `src/deutsch_interference/circuit.py` — oracle and circuit construction.
 - `src/deutsch_interference/experiment.py` — simulation, statevector capture, serialization, and CLI.
 - `src/deutsch_interference/__main__.py` — module execution entry point.
+- `benchmarks/benchmark_simulators.py` — multi-backend timing and regression gate.
+- `benchmarks/multinode_scaling.py` — process-based higher-qubit scaling benchmark.
+- `benchmarks/performance_budget.json` — CI backend runtime budgets.
+- `benchmarks/plot_benchmark.py` — benchmark JSON to PNG chart generator.
 - `tests/test_deutsch.py` — automated acceptance tests.
+- `tests/test_benchmark.py` — benchmark backend checks.
+- `tests/test_scaling.py` — scaling circuit shape checks.

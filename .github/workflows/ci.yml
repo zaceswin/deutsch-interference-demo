@@ -21,3 +21,5 @@ jobs:
         run: python -m pytest
       - name: Run benchmark smoke test
         run: python benchmarks/benchmark_simulators.py --shots 128 --repetitions 3 --warmups 1 --performance-budget benchmarks/performance_budget.json --output /tmp/deutsch-benchmark
+      - name: Run scaling smoke test
+        run: python benchmarks/multinode_scaling.py --nodes 2 --methods statevector stabilizer --input-qubits 2 4 --shots 16 --repetitions 1 --warmups 0 --output /tmp/deutsch-scaling

@@ -17,6 +17,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0,<9.0"]
+benchmark = ["matplotlib>=3.8,<4.0"]
 
 [project.scripts]
 deutsch-interference = "deutsch_interference.experiment:main"
