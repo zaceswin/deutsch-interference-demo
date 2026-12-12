@@ -1,0 +1,5 @@
+oracle,classification,expected_bit,counts,passed
+constant_zero,constant,0,"{""0"": 1024}",True
+constant_one,constant,0,"{""0"": 1024}",True
+balanced_identity,balanced,1,"{""1"": 1024}",True
+balanced_not,balanced,1,"{""1"": 1024}",True

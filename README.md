@@ -1,0 +1,153 @@
+# Why Qubits Are Weird, in Code
+
+A small, reproducible Qiskit experiment showing why the phrase **“quantum computers try every answer at once”** is incomplete.
+
+The demo implements **Deutsch’s algorithm** for all four Boolean functions of one input bit. It records the statevector before the final Hadamard gate, applies the interference step, and samples the final measurement 1,024 times.
+
+## The claim this repository tests
+
+Deutsch’s problem is to determine whether an unknown function \(f:\{0,1\}\rightarrow\{0,1\}\) is constant or balanced.
+
+- A classical deterministic strategy needs two oracle calls in the worst case.
+- Deutsch’s algorithm uses one oracle call.
+- The speedup does not come from reading out two answers at once.
+- The oracle writes information into **relative phase** through phase kickback.
+- The final Hadamard gate makes the phases interfere so the input qubit measures `0` for constant functions and `1` for balanced functions.
+
+The circuit is small enough to inspect line by line and the result is exact in an ideal simulator.
+
+## Project flow
+
+```text
+research notes
+    ↓
+precise question: constant or balanced?
+    ↓
+four possible one-bit Boolean functions
+    ↓
+prepare |+⟩|−⟩
+    ↓
+apply one oracle call
+    ↓
+inspect relative phase before final H
+    ↓
+apply final H: interference converts phase to amplitude
+    ↓
+measure 1,024 shots
+    ↓
+assert the result and explain the limits of the analogy
+```
+
+## Repository layout
+
+```text
+.
+├── .github/workflows/ci.yml       # Reproducible test workflow
+├── .gitignore
+├── LICENSE
+├── README.md
+├── pyproject.toml
+├── requirements.txt
+├── src/deutsch_interference/
+│   ├── __init__.py
+│   ├── circuit.py                 # Circuit and oracle builders
+│   ├── experiment.py              # Statevectors, sampling, JSON/CSV output
+│   └── __main__.py                # `python -m deutsch_interference`
+└── tests/
+    └── test_deutsch.py            # Mathematical and sampling checks
+```
+
+## Quick start
+
+Python 3.10 or newer is recommended.
+
+```bash
+git clone https://github.com/<YOUR-USERNAME>/deutsch-interference-demo.git
+cd deutsch-interference-demo
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\\Scripts\\activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python -m pytest
+```
+
+Run the full experiment:
+
+```bash
+python -m deutsch_interference --shots 1024 --output results
+```
+
+The command writes:
+
+- `results/experiment.json` — machine-readable statevector and counts
+- `results/measurements.csv` — one row per oracle
+- `results/circuits.txt` — ASCII circuits
+
+Print one circuit without writing files:
+
+```bash
+python -m deutsch_interference --oracle balanced_identity --show-circuit
+```
+
+## Expected result
+
+The four functions are:
+
+| Oracle | Function | Type | Expected final bit |
+|---|---|---|---:|
+| `constant_zero` | \(f(x)=0\) | constant | `0` |
+| `constant_one` | \(f(x)=1\) | constant | `0` |
+| `balanced_identity` | \(f(x)=x\) | balanced | `1` |
+| `balanced_not` | \(f(x)=1-x\) | balanced | `1` |
+
+With an ideal simulator, every shot should produce the expected bit. The global sign introduced by `constant_one` is physically unobservable by itself. The sign difference that matters is the **relative phase between the input branches**.
+
+## How to read the circuit
+
+The two qubits are:
+
+- `q[0]`: the input qubit, prepared in \(|+\rangle\)
+- `q[1]`: the target qubit, prepared in \(|−\rangle\)
+
+The oracle has the usual reversible form:
+
+\[
+U_f|x,y\rangle=|x,y\oplus f(x)\rangle.
+\]
+
+Because the target begins in \(|−\rangle=(|0\rangle-|1\rangle)/\sqrt{2}\), applying an `X` to it contributes a minus sign. The target value does not need to be read. The function value is kicked back as a phase on the input branch.
+
+After the oracle, the input qubit is either proportional to:
+
+\[
+|0\rangle+|1\rangle \quad\text{(constant)},
+\]
+
+or:
+
+\[
+|0\rangle-|1\rangle \quad\text{(balanced)}.
+\]
+
+The final Hadamard maps those two phase patterns to `|0⟩` and `|1⟩`.
+
+## What this does and does not prove
+
+This is a proof-of-mechanism for one toy promise problem. It shows how interference can make a global property visible with one oracle query. It does not show that a quantum computer can read every branch of a large computation, solve every search problem instantly, or outperform classical computers for every task.
+
+The result is also an **oracle-query** comparison. It counts calls to the black-box function, not all possible hardware operations or the cost of implementing the oracle.
+
+## Research trail
+
+- [Deutsch’s algorithm — IBM Quantum Learning](https://quantum.cloud.ibm.com/learning/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/deutsch-algorithm)
+- [The Deutsch–Jozsa algorithm — IBM Quantum Learning](https://quantum.cloud.ibm.com/learning/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/deutsch-jozsa-algorithm)
+- [Simulate with Qiskit Aer — IBM Quantum Documentation](https://quantum.cloud.ibm.com/docs/guides/simulate-with-qiskit-aer)
+- [Speaking truth to parallelism — Scott Aaronson](https://scottaaronson.blog/?p=201)
+
+## AI declaration
+
+The original question, rough take, research correction, and prediction came from the project log. AI assistance was used to organize the repository, write implementation scaffolding, and check the explanation against the cited sources. The experiment is designed so the code and tests can independently challenge the prose.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
