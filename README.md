@@ -107,6 +107,13 @@ every backend returns the expected Deutsch answer, and writes
 one machine. The numbers compare the configured methods in this experiment;
 they do not predict performance on arbitrary circuits or quantum hardware.
 
+The repository also contains `benchmarks/performance_budget.json`. CI passes
+that file to the benchmark and fails if a backend's aggregate mean runtime
+across the four oracle circuits exceeds its budget. The budget is deliberately
+generous for this tiny circuit, so the check catches accidental slowdowns or
+broken simulator configuration without pretending that CI timing is a precise
+hardware measurement.
+
 ## Expected result
 
 The four functions are:

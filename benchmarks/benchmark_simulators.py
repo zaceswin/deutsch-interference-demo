@@ -124,7 +124,41 @@ def run_benchmark(
         "rows": rows,
         "skipped_methods": skipped,
         "all_correct": all(row["correct"] for row in rows),
+        "backend_summary": summarize_backends(rows),
     }
+
+
+def summarize_backends(rows: list[dict[str, Any]]) -> dict[str, dict[str, float]]:
+    """Aggregate mean execution time across the four oracle circuits."""
+    summary: dict[str, dict[str, float]] = {}
+    for backend in sorted({row["backend"] for row in rows}):
+        backend_rows = [row for row in rows if row["backend"] == backend]
+        summary[backend] = {
+            "mean_seconds": statistics.mean(row["mean_seconds"] for row in backend_rows),
+            "max_seconds": max(row["max_seconds"] for row in backend_rows),
+        }
+    return summary
+
+
+def load_performance_budget(path: Path) -> dict[str, float]:
+    """Load backend mean-runtime budgets in seconds from a JSON object."""
+    raw = json.loads(path.read_text())
+    return {str(backend): float(seconds) for backend, seconds in raw.items()}
+
+
+def find_regressions(
+    payload: dict[str, Any], budget: dict[str, float]
+) -> dict[str, dict[str, float]]:
+    """Return backends whose aggregate mean exceeds the checked-in budget."""
+    regressions = {}
+    for backend, limit in budget.items():
+        summary = payload["backend_summary"].get(backend)
+        if summary and summary["mean_seconds"] > limit:
+            regressions[backend] = {
+                "mean_seconds": summary["mean_seconds"],
+                "budget_seconds": limit,
+            }
+    return regressions
 
 
 def write_outputs(payload: dict[str, Any], output_dir: Path) -> None:
@@ -153,6 +187,12 @@ def main() -> None:
     parser.add_argument("--warmups", type=int, default=1)
     parser.add_argument("--seed", type=int, default=7)
     parser.add_argument("--output", type=Path, default=Path("benchmark-results"))
+    parser.add_argument(
+        "--performance-budget",
+        type=Path,
+        default=None,
+        help="JSON map of backend names to maximum aggregate mean seconds",
+    )
     args = parser.parse_args()
 
     payload = run_benchmark(
@@ -173,6 +213,17 @@ def main() -> None:
     print(f"Wrote benchmark results to {args.output}")
     if not payload["all_correct"]:
         raise SystemExit("Benchmark correctness check failed")
+    if args.performance_budget:
+        budget = load_performance_budget(args.performance_budget)
+        regressions = find_regressions(payload, budget)
+        for backend, summary in payload["backend_summary"].items():
+            limit = budget.get(backend, float("nan"))
+            print(
+                f"{backend}: mean={summary['mean_seconds']:.6f}s "
+                f"budget={limit:.6f}s"
+            )
+        if regressions:
+            raise SystemExit(f"Performance regression detected: {regressions}")
 
 
 if __name__ == "__main__":

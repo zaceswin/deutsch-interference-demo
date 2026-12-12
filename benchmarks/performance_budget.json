@@ -1,0 +1,6 @@
+{
+  "statevector": 0.25,
+  "density_matrix": 0.25,
+  "stabilizer": 0.25,
+  "matrix_product_state": 0.25
+}
