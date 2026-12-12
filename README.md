@@ -1,5 +1,7 @@
 # Why Qubits Are Weird, in Code
 
+[![CI](https://github.com/zaceswin/deutsch-interference-demo/actions/workflows/ci.yml/badge.svg)](https://github.com/zaceswin/deutsch-interference-demo/actions/workflows/ci.yml)
+
 A small, reproducible Qiskit experiment showing why the phrase **“quantum computers try every answer at once”** is incomplete.
 
 The demo implements **Deutsch’s algorithm** for all four Boolean functions of one input bit. It records the statevector before the final Hadamard gate, applies the interference step, and samples the final measurement 1,024 times.
@@ -46,6 +48,8 @@ assert the result and explain the limits of the analogy
 ├── .gitignore
 ├── LICENSE
 ├── README.md
+├── benchmarks/
+│   └── benchmark_simulators.py    # Multi-backend local Aer benchmark
 ├── pyproject.toml
 ├── requirements.txt
 ├── src/deutsch_interference/
@@ -54,6 +58,7 @@ assert the result and explain the limits of the analogy
 │   ├── experiment.py              # Statevectors, sampling, JSON/CSV output
 │   └── __main__.py                # `python -m deutsch_interference`
 └── tests/
+    ├── test_benchmark.py          # Backend benchmark checks
     └── test_deutsch.py            # Mathematical and sampling checks
 ```
 
@@ -88,6 +93,19 @@ Print one circuit without writing files:
 ```bash
 python -m deutsch_interference --oracle balanced_identity --show-circuit
 ```
+
+Benchmark the same circuit across four local Aer simulator methods:
+
+```bash
+PYTHONPATH=src python benchmarks/benchmark_simulators.py \
+  --shots 1024 --repetitions 5 --output benchmark-results
+```
+
+The benchmark performs a warm-up run, times repeated executions, checks that
+every backend returns the expected Deutsch answer, and writes
+`benchmark.json` plus `benchmark.csv`. It measures this two-qubit workload on
+one machine. The numbers compare the configured methods in this experiment;
+they do not predict performance on arbitrary circuits or quantum hardware.
 
 ## Expected result
 
@@ -130,6 +148,70 @@ or:
 \]
 
 The final Hadamard maps those two phase patterns to `|0⟩` and `|1⟩`.
+
+## Mathematical theory: phase kickback and interference
+
+The algorithm starts with two qubits in `|0⟩|1⟩`. Applying a Hadamard to both
+creates
+
+$$
+|+\rangle|−\rangle
+= \frac{1}{2}(|0\rangle+|1\rangle)(|0\rangle-|1\rangle).
+$$
+
+The oracle is a reversible implementation of the Boolean function:
+
+$$
+U_f|x,y\rangle = |x, y\oplus f(x)\rangle.
+$$
+
+The target state `|−⟩` is an eigenstate of the `X` gate:
+
+$$
+X|−\rangle = -|−\rangle.
+$$
+
+Therefore the oracle does not leave a readable copy of `f(x)` in the target.
+Instead, its action on each input branch is
+
+$$
+U_f|x\rangle|−\rangle = (-1)^{f(x)}|x\rangle|−\rangle.
+$$
+
+After one oracle call, the input qubit is therefore
+
+$$
+\frac{1}{\sqrt{2}}
+\left((-1)^{f(0)}|0\rangle + (-1)^{f(1)}|1\rangle\right).
+$$
+
+The final Hadamard converts these relative phases into measurement
+probabilities. The amplitude of input result `0` is
+
+$$
+\frac{(-1)^{f(0)}+(-1)^{f(1)}}{2},
+$$
+
+and the amplitude of input result `1` is
+
+$$
+\frac{(-1)^{f(0)}-(-1)^{f(1)}}{2}.
+$$
+
+For a constant function, `f(0)=f(1)`, so the result-`1` amplitude is zero and
+the circuit returns `0`. For a balanced function, `f(0)≠f(1)`, so the result-`0`
+amplitude is zero and the circuit returns `1`. The two amplitudes cancel or
+reinforce because of their relative sign.
+
+The constant-one oracle adds a minus sign to both branches. That is a global
+phase and cannot be measured on its own. The balanced oracles add opposite
+signs to the two branches. That relative phase survives the final Hadamard,
+which is why it changes the measured bit.
+
+The query comparison is exact for the promise problem. A deterministic
+classical algorithm may need two oracle calls to distinguish the two classes.
+Deutsch's algorithm needs one. This is a query-complexity statement about the
+black-box function, not a claim that all quantum computations are faster.
 
 ## What this does and does not prove
 
