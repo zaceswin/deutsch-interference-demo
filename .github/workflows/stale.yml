@@ -1,0 +1,38 @@
+name: Mark stale discussions
+
+on:
+  schedule:
+    - cron: "30 2 * * 1"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  stale:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mark inactive issues and pull requests
+        uses: actions/stale@v9
+        with:
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+          stale-issue-message: >-
+            This issue has been inactive for 30 days. It will be closed in 7 days
+            unless there is a new update.
+          close-issue-message: >-
+            Closing this issue after the inactivity period. Reopen it with a
+            reproducible example or updated context if the problem remains.
+          stale-pr-message: >-
+            This pull request has been inactive for 30 days. It will be closed
+            in 7 days unless there is a new update.
+          close-pr-message: >-
+            Closing this pull request after the inactivity period. Please reopen
+            it with updated tests and benchmark evidence when it is ready.
+          days-before-stale: 30
+          days-before-close: 7
+          stale-issue-label: stale
+          close-issue-label: closed-by-bot
+          exempt-issue-labels: pinned,security,in-progress
+          exempt-pr-labels: pinned,security,in-progress
+          operations-per-run: 100

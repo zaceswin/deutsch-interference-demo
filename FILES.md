@@ -1,6 +1,8 @@
 # Included files
 
 - `.github/workflows/ci.yml` — continuous integration.
+- `.github/workflows/stale.yml` — weekly stale issue and pull request maintenance.
+- `.github/ISSUE_TEMPLATE/backend-proposal.md` — structured backend proposal issue.
 - `.gitignore` — local and generated files excluded from Git.
 - `LICENSE` — MIT license.
 - `README.md` — explanation, flow, setup, expected results, sources, and AI declaration.

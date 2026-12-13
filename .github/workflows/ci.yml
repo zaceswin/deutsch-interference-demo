@@ -20,6 +20,18 @@ jobs:
       - name: Run tests
         run: python -m pytest
       - name: Run benchmark smoke test
-        run: python benchmarks/benchmark_simulators.py --shots 128 --repetitions 3 --warmups 1 --performance-budget benchmarks/performance_budget.json --output /tmp/deutsch-benchmark
+        run: python benchmarks/benchmark_simulators.py --shots 1024 --repetitions 5 --warmups 1 --performance-budget benchmarks/performance_budget.json --output /tmp/deutsch-benchmark
+      - name: Compare performance with v0.2.0 baseline
+        if: matrix.python-version == '3.12'
+        run: python benchmarks/trend_report.py --baseline benchmarks/baselines/v0.2.0.json --candidate ci=/tmp/deutsch-benchmark/benchmark.json --output /tmp/deutsch-trend.md --json-output /tmp/deutsch-trend.json --fail-on-regression --max-regression-percent 25
+      - name: Upload CI performance report
+        if: always() && matrix.python-version == '3.12'
+        uses: actions/upload-artifact@v4
+        with:
+          name: performance-trend-report
+          path: |
+            /tmp/deutsch-benchmark/benchmark.json
+            /tmp/deutsch-trend.md
+            /tmp/deutsch-trend.json
       - name: Run scaling smoke test
         run: python benchmarks/multinode_scaling.py --nodes 2 --methods statevector stabilizer --input-qubits 2 4 --shots 16 --repetitions 1 --warmups 0 --output /tmp/deutsch-scaling

@@ -45,6 +45,8 @@ assert the result and explain the limits of the analogy
 ```text
 .
 ├── .github/workflows/ci.yml       # Reproducible test workflow
+├── .github/workflows/stale.yml    # Weekly inactive-item maintenance
+├── .github/ISSUE_TEMPLATE/backend-proposal.md
 ├── .github/pull_request_template.md
 ├── CONTRIBUTING.md                 # Developer and backend contribution guide
 ├── .gitignore
@@ -192,6 +194,20 @@ a trend as an optimization result.
 
 Developer contribution rules are in [CONTRIBUTING.md](CONTRIBUTING.md), and
 new backend pull requests start from the [pull request template](.github/pull_request_template.md).
+
+## Repository governance
+
+The CI workflow runs the trend report against the committed `v0.2.0` baseline
+on Python 3.12. It fails when a backend is more than 25% slower than that
+baseline and uploads the raw benchmark and trend reports as a CI artifact. The
+larger threshold accounts for normal hosted-runner variation; the local trend
+tool defaults to a stricter 5% threshold for controlled comparisons.
+
+The repository runs a weekly stale-item workflow. It marks inactive issues and
+pull requests after 30 days and closes them after a further 7 days. Security,
+in-progress, and pinned discussions are exempt. Use the [backend proposal issue
+template](.github/ISSUE_TEMPLATE/backend-proposal.md) before adding a new
+simulator method.
 
 ## Expected result
 
