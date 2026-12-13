@@ -251,6 +251,20 @@ or:
 
 The final Hadamard maps those two phase patterns to `|0⟩` and `|1⟩`.
 
+## Custom gate extension
+
+The balanced oracles use `PhaseKickbackGate`, a semantic two-qubit Qiskit
+`Gate` defined in `src/deutsch_interference/gates.py`. Its decomposition is a
+CNOT with the input on qubit 0 and the target on qubit 1. The unitary is not a
+new physical operation; the custom name records why the CNOT matters in this
+experiment. With the target in `|−⟩`, the controlled-X operation transfers a
+relative phase to the input branch.
+
+The gate tests compare its decomposed unitary with a native CNOT, verify that
+the balanced circuits contain the semantic operation, and run the full
+measurement path. This keeps the educational label separate from the
+mathematical behavior being tested.
+
 ## Mathematical theory: phase kickback and interference
 
 The algorithm starts with two qubits in `|0⟩|1⟩`. Applying a Hadamard to both

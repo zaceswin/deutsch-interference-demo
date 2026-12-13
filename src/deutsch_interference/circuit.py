@@ -7,6 +7,7 @@ from collections.abc import Callable
 from qiskit import QuantumCircuit
 
 from . import ORACLE_NAMES
+from .gates import PhaseKickbackGate
 
 
 def oracle_constant_zero(circuit: QuantumCircuit) -> None:
@@ -20,13 +21,13 @@ def oracle_constant_one(circuit: QuantumCircuit) -> None:
 
 def oracle_balanced_identity(circuit: QuantumCircuit) -> None:
     """Implement f(x) = x."""
-    circuit.cx(0, 1)
+    circuit.append(PhaseKickbackGate(), [0, 1])
 
 
 def oracle_balanced_not(circuit: QuantumCircuit) -> None:
     """Implement f(x) = 1 - x."""
     circuit.x(1)
-    circuit.cx(0, 1)
+    circuit.append(PhaseKickbackGate(), [0, 1])
 
 
 ORACLES: dict[str, Callable[[QuantumCircuit], None]] = {

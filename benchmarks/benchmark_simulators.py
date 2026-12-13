@@ -46,7 +46,9 @@ def benchmark_method(
     rows: list[dict[str, Any]] = []
 
     for oracle_name in ORACLE_NAMES:
-        circuit = build_deutsch_circuit(oracle_name, measure=True)
+        circuit = build_deutsch_circuit(oracle_name, measure=True).decompose(
+            gates_to_decompose=["phase_kickback"]
+        )
         for _ in range(warmups):
             simulator.run(circuit, shots=shots, seed_simulator=seed).result()
 

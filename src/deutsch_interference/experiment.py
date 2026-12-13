@@ -21,7 +21,9 @@ def complex_json(value: complex) -> dict[str, float]:
 
 def statevector_payload(oracle_name: str) -> dict[str, Any]:
     """Capture the state immediately before the final H and after it."""
-    before = build_deutsch_circuit(oracle_name, measure=False)
+    before = build_deutsch_circuit(oracle_name, measure=False).decompose(
+        gates_to_decompose=["phase_kickback"]
+    )
     after = before.copy()
     # The final H is the last non-barrier operation in the circuit. Remove it
     # by rebuilding the pre-interference circuit from the instructions.
@@ -36,7 +38,9 @@ def statevector_payload(oracle_name: str) -> dict[str, Any]:
 
 def run_counts(oracle_name: str, shots: int) -> dict[str, int]:
     simulator = AerSimulator()
-    circuit = build_deutsch_circuit(oracle_name, measure=True)
+    circuit = build_deutsch_circuit(oracle_name, measure=True).decompose(
+        gates_to_decompose=["phase_kickback"]
+    )
     result = simulator.run(circuit, shots=shots, seed_simulator=7).result()
     raw = result.get_counts()
     return {str(bit): int(count) for bit, count in sorted(raw.items())}

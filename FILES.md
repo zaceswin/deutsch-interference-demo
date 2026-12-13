@@ -16,6 +16,7 @@
 - `requirements.txt` — direct pip installation list.
 - `src/deutsch_interference/__init__.py` — package metadata.
 - `src/deutsch_interference/circuit.py` — oracle and circuit construction.
+- `src/deutsch_interference/gates.py` — semantic PhaseKickbackGate extension.
 - `src/deutsch_interference/experiment.py` — simulation, statevector capture, serialization, and CLI.
 - `src/deutsch_interference/__main__.py` — module execution entry point.
 - `benchmarks/benchmark_simulators.py` — multi-backend timing and regression gate.
@@ -25,6 +26,7 @@
 - `benchmarks/trend_report.py` — baseline-to-candidate performance comparison.
 - `benchmarks/baselines/v0.2.0.json` — committed release performance baseline.
 - `tests/test_deutsch.py` — automated acceptance tests.
+- `tests/test_gates.py` — custom gate unit and integration tests.
 - `tests/test_benchmark.py` — benchmark backend checks.
 - `tests/test_scaling.py` — scaling circuit shape checks.
 - `tests/test_trend_report.py` — trend comparison and regression checks.
