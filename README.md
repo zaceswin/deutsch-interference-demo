@@ -209,6 +209,11 @@ in-progress, and pinned discussions are exempt. Use the [backend proposal issue
 template](.github/ISSUE_TEMPLATE/backend-proposal.md) before adding a new
 simulator method.
 
+Every CI matrix job explicitly runs `tests/test_gates.py`. It then runs the
+full suite with `pytest-cov`, prints a terminal coverage summary, and uploads a
+`coverage.xml` artifact. Pull requests therefore exercise the custom gate unit
+tests and expose coverage changes before merge.
+
 ## Expected result
 
 The four functions are:
